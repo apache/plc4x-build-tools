@@ -55,3 +55,5 @@ In this repository that means:
 
 - `ensure-platforms.yml` builds `./mvnw install` on Linux, macOS and Windows on every push; `.asf.yaml`
   drives Infra's repository settings; `CHANGELOG.md` is written by `changelog.yml`, never by hand.
+- `agent-instructions.yml` runs `.agents/sync-adapters.sh --check` when `AGENTS.md`, `.agents/` or a generated
+  copy changes.
