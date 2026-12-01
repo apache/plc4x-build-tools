@@ -63,6 +63,15 @@ excludes to make the check pass. Never copy code or text from a source whose lic
 
 Pull requests are squash-merged: the PR title becomes the commit subject on `develop`.
 
+### ⛔ Generative-AI assistance is disclosed *(review-critical)*
+
+A contribution produced with the help of a generative AI tool says so, as the
+[ASF generative tooling guidance](https://www.apache.org/legal/generative-tooling.html) recommends: a
+`Generated-by: <name of tool> <version>` token in the commit message (a trailer line at the end) and a note in
+the PR description. The tool's terms must not restrict use of its output in ways that conflict with the Open
+Source Definition, and its output must not include third-party material that is not used with permission; the
+guidance has the exact conditions.
+
 ## WORKING RULES
 
 - **Build with `./mvnw`** (Maven 4 wrapper; Java 21).

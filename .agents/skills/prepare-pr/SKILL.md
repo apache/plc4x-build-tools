@@ -41,5 +41,8 @@ description: Use before opening a pull request against apache/plc4x-build-tools 
 - Title: Conventional Commits (AGENTS.md); it becomes the squash commit on `develop`.
 - Body: what changes and why; how it was tested, with the exact commands and their result, and what was not
   run; the related `apache/plc4x` issue or PR.
+- Generative-AI disclosure (AGENTS.md): when a generative AI tool helped, put `Generated-by: <tool> <version>` as
+  a trailer in the commit message and say so in the PR body
+  ([ASF guidance](https://www.apache.org/legal/generative-tooling.html)).
 - During review: push complete fixes together, answer each comment in its thread, rebase on `develop` only for
   a conflict.
