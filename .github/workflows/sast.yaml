@@ -26,7 +26,9 @@ on:
 jobs:
   build:
     name: Trivy Scan
-    runs-on: ubuntu-18.04
+    runs-on: ubuntu-latest
+    # Disabled like in plc4x-extras: aquasecurity/trivy-action is not on Infra's approved actions list.
+    if: false
     steps:
       - name: Checkout code
         uses: actions/checkout@v7

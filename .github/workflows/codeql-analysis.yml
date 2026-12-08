@@ -46,6 +46,12 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v7
 
+    - name: Setup Java
+      uses: actions/setup-java@v6
+      with:
+        distribution: 'temurin'
+        java-version: 21
+
     # Initializes the CodeQL tools for scanning.
     - name: Initialize CodeQL
       uses: github/codeql-action/init@v4
@@ -58,8 +64,11 @@ jobs:
 
     # Autobuild attempts to build any compiled languages  (C/C++, C#, or Java).
     # If this step fails, then you should remove it and run the build manually (see below)
+    # The runner's "Picked up JAVA_TOOL_OPTIONS" notice breaks the Maven wrapper under the CodeQL tracer.
     - name: Autobuild
       uses: github/codeql-action/autobuild@v4
+      env:
+        JAVA_TOOL_OPTIONS: ''
 
     # ℹ️ Command-line programs to run using the OS shell.
     # 📚 https://git.io/JvXDl
