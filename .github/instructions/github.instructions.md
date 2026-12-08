@@ -54,7 +54,9 @@ In this repository that means:
 
 ## Also
 
-- `ensure-platforms.yml` builds `./mvnw install` on Linux, macOS and Windows on every push; `.asf.yaml`
+- `ensure-platforms.yml` builds `./mvnw install` on Linux, macOS and Windows on every push and on Linux for pull
+  requests; its `platform-gate` job is a required check (`.asf.yaml`), as is `protected-files.yml`, which fails a
+  pull request from a non-committer that touches `.asf.yaml` or `.github/`. `.asf.yaml`
   drives Infra's repository settings; `CHANGELOG.md` is written by `changelog.yml`, never by hand.
 - `agent-instructions.yml` runs `.agents/sync-adapters.sh --check` when `AGENTS.md`, `.agents/` or a generated
   copy changes.

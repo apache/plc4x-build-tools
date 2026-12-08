@@ -18,14 +18,32 @@
 # ----------------------------------------------------------------------------
 name: "Platform compatibility"
 
-on: push
+on:
+  push:
+  pull_request:
 
 jobs:
+  # Always reports, so it can be a required check for pull requests.
+  platform-gate:
+    name: platform-gate
+    needs: test
+    if: always()
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - name: Check results
+        env:
+          TEST: ${{ needs.test.result }}
+        run: |
+          echo "test=$TEST"
+          [ "$TEST" = "success" ]
+
   test:
     strategy:
       matrix:
         java: [ 21 ]
-        os: [ ubuntu-latest, macos-latest, windows-latest ]
+        # Pull requests build on Linux only; the full matrix runs on push.
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest", "macos-latest", "windows-latest"]') }}
       fail-fast: false
     runs-on: ${{ matrix.os }}
     steps:
