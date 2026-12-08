@@ -59,6 +59,8 @@ github:
       required_linear_history: false
       required_signatures: false
       required_conversation_resolution: true
+      required_status_checks:
+        - protected-files
 
 notifications:
   commits: commits@plc4x.apache.org
